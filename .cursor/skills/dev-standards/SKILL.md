@@ -1,0 +1,52 @@
+---
+name: dev-standards
+description: >-
+  Applies HotInsight development rules before coding or committing.
+  Read the doc directory first; if work is outside those documents, ask the developer and update the docs before coding.
+  Never delete existing comments; add short comments on new or changed code.
+  Git messages use Conventional Commits with a repository commit sequence in parentheses. The sequence starts at 0.0.1 and the patch number increases by one on every commit, such as docs(0.0.1) then chore(0.0.2). Do not put feature versions from the development plan into the parentheses.
+  Use when writing code, changing behavior, committing, or checking whether a change is in scope for HotInsight.
+---
+
+# 开发规范
+
+写代码、改行为、提交之前遵守下面三条。用户当次指令与本文冲突时，以当次指令为准。
+
+## 先看文档
+
+动代码前先读仓库根目录 `doc/`：
+
+- `01-需求理解与方案确认单.md`：已拍板的范围
+- `02-总体设计文档.md`：架构、数据、接口、设计决定
+- `03-分步骤开发计划.md`：步骤边界
+- `05-开发计划表.md`：功能版本和功能点。这里的 0.1.0、0.2.0 不是提交说明里的版本号
+
+只做文档里已有的内容。对不上号就停，说明超出哪一份文档，问开发者做不做。
+
+开发者确认要做：先把决定补进已有文档，再写代码。补到已经覆盖该主题的那份文档，不另开文档。涉及排期时同步 `05-开发计划表.md`。未确认前不写代码、不改文档。
+
+## 注释
+
+- 不删除、不改写、不覆盖已有注释。只有开发者点名要改某一条时才动它。
+- 不以重构、格式化、清理为由去掉注释。
+- 注释和代码不一致时，保留原注释，另补一条说明。
+- 新增或修改的代码写短注释，说明这段做什么。不写空话。
+
+## 提交说明
+
+只在开发者要求提交时提交。
+
+格式：`类型(版本号): 说明`
+
+- 类型用 Conventional Commits：`feat`、`fix`、`docs`、`style`、`refactor`、`perf`、`test`、`chore`、`build`、`ci`、`revert`。
+- 括号里只写版本号，不写模块名。版本号是仓库提交序号，从 `0.0.1` 起，每次提交补丁号加 1。
+- 不使用开发计划表里的功能版本。开发者当次指定了版本号时，用指定的。
+- 未指定时，看 `git log` 最近一条提交括号里的版本，补丁号加 1。还没有这种提交时，用 `0.0.1`。
+- 说明用中文，一句，写为什么改。
+
+```
+docs(0.0.1): 纳入已确认的需求、设计和开发计划
+chore(0.0.2): 锁定 Spring Boot 4.1.3 并忽略构建产物
+chore(0.0.3): 增加开发规范
+feat(0.0.4): 管理端可以启动并打开健康检查
+```
