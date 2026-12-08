@@ -1,0 +1,21 @@
+server:
+  # 管理端端口
+  port: 8081
+
+spring:
+  application:
+    name: hotinsight-server-admin
+  # 默认走本地示例环境
+  profiles:
+    active: dev
+  # MySQL 连接，账号密码在 profile 文件
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/hotinsight?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+
+# 只暴露健康检查
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

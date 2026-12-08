@@ -1,0 +1,5 @@
+# 本地示例账号
+spring:
+  datasource:
+    username: root
+    password: root
