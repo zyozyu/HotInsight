@@ -56,3 +56,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 环境密码 ###
+**/application-prod.yml
