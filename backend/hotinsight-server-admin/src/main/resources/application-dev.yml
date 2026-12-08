@@ -1,5 +1,8 @@
-# 本地示例账号
+# 本地示例账号，不含真实密码
 spring:
   datasource:
     username: root
     password: root
+  data:
+    redis:
+      password: example

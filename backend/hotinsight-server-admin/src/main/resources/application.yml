@@ -5,17 +5,26 @@ server:
 spring:
   application:
     name: hotinsight-server-admin
-  # 默认走本地示例环境
+  # 默认走本地示例环境；真实密码用 prod 配置
   profiles:
-    active: dev
+    active: prod
   # MySQL 连接，账号密码在 profile 文件
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://127.0.0.1:3306/hotinsight?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://127.0.0.1:13306/hotinsight?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+  # Redis 连接，密码在 profile 文件
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 26739
+      database: 4
 
-# 只暴露健康检查
+# 只暴露健康检查，详情用于验收库与 Redis
 management:
   endpoints:
     web:
       exposure:
         include: health
+  endpoint:
+    health:
+      show-details: always
