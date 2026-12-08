@@ -10,7 +10,7 @@
     </parent>
     <groupId>cn.zyozyu.hotinsight</groupId>
     <artifactId>backend</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>backend</name>
     <description>backend</description>
@@ -22,7 +22,8 @@
         <developer/>
     </developers>
     <modules>
-        <module>hotinsight-server-user</module>
+        <!-- 管理端启动模块，端口 8081 -->
+        <module>hotinsight-server-admin</module>
     </modules>
     <scm>
         <connection/>
@@ -71,10 +72,6 @@
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
