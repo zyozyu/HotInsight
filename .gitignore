@@ -59,3 +59,7 @@ build/
 
 ### 环境密码 ###
 **/application-prod.yml
+
+### 前端 ###
+node_modules/
+dist/
