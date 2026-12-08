@@ -6,7 +6,8 @@
         <groupId>cn.zyozyu.hotinsight</groupId>
         <artifactId>backend</artifactId>
         <version>1.0.0</version>
-        <relativePath/>
+        <!-- 指向聚合工程父 POM -->
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <groupId>cn.zyozyu.hotinsight.admin</groupId>
     <artifactId>hotinsight-server-admin</artifactId>
@@ -19,6 +20,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <!-- 健康检查 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <!-- Spring Web Test -->
         <dependency>
